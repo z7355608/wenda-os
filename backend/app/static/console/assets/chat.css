@@ -1,0 +1,94 @@
+body{overflow:hidden}
+#desk{display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{flex:none}
+#rail .shortcuts{display:grid;gap:7px}
+#rail .search{margin:22px 0 10px;width:100%;background:white;min-height:36px}
+#rail #history{align-content:start;overflow-y:auto;min-height:80px;flex:1}
+#rail #history a{display:block;min-height:auto;color:#3a4b5a;font-weight:400}
+#history span,#history small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#history small{font-size:11px;margin-top:3px;color:#627381;font-variant-numeric:tabular-nums}
+#history p{font-size:13px;color:var(--muted);padding:8px}
+#history a[aria-current=page] span{font-weight:600;color:var(--primary)}
+#models,#export,.tools,.files,#starters{display:flex;align-items:center}
+#models{margin-left:auto;min-width:0;gap:6px}
+#models select,.choice select{background:transparent;border:0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;padding:6px 3px}
+#model{max-width:32vw}
+#export{color:var(--muted);padding:6px}
+#chat{flex:1;display:flex;flex-direction:column;min-height:0;max-width:none;padding:0;margin:0}
+#scroll{min-height:0;flex:1;overflow:auto;scrollbar-gutter:stable both-edges}
+#chat.idle{justify-content:center;overflow-y:auto}
+.idle #scroll{flex:0 0 auto;overflow:visible}
+#welcome{text-align:center;padding:28px 12px 14px}
+.mark{margin:0 auto 17px;display:grid;place-items:center;width:52px;height:52px;border-radius:18px;background:#e6f5ef;color:var(--primary)}
+.mark svg{width:27px;height:27px}
+#welcome h1{font-size:30px;font-weight:600;letter-spacing:-.7px}
+#welcome p{font-size:15px;margin-top:8px;color:var(--muted)}
+#chat:not(.idle) #welcome,#chat:not(.idle) #starters,.idle #messages{display:none}
+#dock,#messages{width:min(810px,100%);margin:0 auto;padding:20px 28px;flex:none}
+#dock{padding-block:12px max(22px,env(safe-area-inset-bottom))}
+.idle #dock{padding-bottom:clamp(32px,10vh,110px)}
+#compose{background:#fff;box-shadow:0 3px 5px #0c443905,0 9px 28px #0c44390d;border:1px solid #cddbd9;border-radius:20px;padding:14px}
+#compose:focus-within{border-color:#67a699;box-shadow:0 7px 24px #0c443911}
+#compose textarea{border:none;outline:0;font-size:16px;line-height:1.6;resize:none;padding:2px 6px 12px;min-height:58px;max-height:min(30dvh,300px);field-sizing:content}
+.tools{gap:6px;margin-top:6px}
+#compose .choice,#settings{min-width:0;gap:4px;padding:3px 9px;max-width:47%;font-size:13px;background:#f4f6f8;color:#405566;border:none;border-radius:10px}
+#compose .choice{padding:3px 6px 3px 10px}
+#compose .choice select{font-size:13px}
+#settings{flex:none}
+#settings.on,#compose .choice.on,#starters button[aria-pressed=true]{background:#e1f1ec;color:var(--primary);border-color:#a6d3c7}
+.tools svg{width:16px;height:16px}
+.tools button.primary{margin-left:auto;flex:none;padding:0;border-radius:12px;width:40px;height:40px}
+#send svg{width:21px;height:21px;stroke-width:2}
+#status:empty,#template-error:empty{display:none}
+#status,#template-error{padding:8px 5px 0;color:#983526;font-size:13px}
+#starters{justify-content:center;gap:10px;margin-top:19px}
+#starters button{border-radius:22px;font-weight:400;gap:7px;font-size:14px;padding-inline:16px;color:#405566}
+#starters svg{color:var(--primary);height:16px;width:16px}
+#messages article{margin:10px 0 26px}
+#messages .content{color:#192b39;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.85}
+#messages [data-role=user]{max-width:85%;width:fit-content;margin-left:auto;background:#edf6f3;padding:10px 18px;border-radius:17px 17px 3px 17px}
+.byline{display:flex;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:6px;gap:8px;color:var(--muted)}
+.byline strong{color:var(--primary)}
+.byline button{min-height:26px;font-size:12px;border:none;background:transparent;color:var(--muted);padding:2px 6px}
+.byline button:first-of-type{margin-left:auto}
+.byline small{font-size:12px}
+#messages .content:empty:after{content:"正在回答…";font-size:14px;color:var(--muted)}
+#messages pre{background:#f5f7f9;padding:14px;overflow-x:auto;border-radius:10px;margin:10px 0;font-size:14px}
+dialog label{display:block;margin:15px 0 8px}
+dialog input,dialog textarea,dialog select{margin-top:5px;resize:vertical}
+.files{flex-wrap:wrap;gap:8px}
+.files button{font-size:13px}
+@media(max-width:720px){
+  #dock,#messages{padding-inline:14px}
+  #models{gap:2px}
+  #model{font-size:13px;max-width:33vw}
+  #models svg{display:none}
+  #welcome h1{font-size:25px}
+  #welcome p{font-size:13px}
+  #starters{gap:7px}
+  #starters button{padding-inline:12px}
+  #compose{padding:10px}
+  #question{font-size:16px}
+  .tools{gap:2px}
+  .tools button.primary{width:38px;height:38px}
+  #compose .choice{max-width:44%}
+  #messages [data-role=user]{max-width:93%;padding:8px 13px}
+  dialog textarea,dialog input:not([type=checkbox]){font-size:16px}
+}
+@media(max-width:380px){
+  header{gap:3px;padding-inline:5px}
+  .choice svg,#settings svg{display:none}
+  #starters button{font-size:13px;padding-inline:10px}
+}
+@media(max-height:570px){
+  #chat.idle{justify-content:safe center}
+  .idle #dock{padding-bottom:16px}
+  #welcome{padding-block:12px 3px}
+  #welcome .mark,#welcome p{display:none}
+  #welcome h1{font-size:20px}
+  #starters{margin-top:9px}
+  #compose textarea{min-height:40px}
+}
+@media(max-height:430px){
+  #welcome,#starters{display:none}
+}

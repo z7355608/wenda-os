@@ -1,0 +1,4 @@
+# Release checksums cover raw bytes, including multilingual fixtures and scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary

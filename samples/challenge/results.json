@@ -1,0 +1,526 @@
+{
+  "input_sha256": "21e1bdb01be1c871dd846566b63015784dab57197cbb735c65d771ae7a19cc02",
+  "model": "qwen3:8b",
+  "runs": {
+    "first": [
+      {
+        "id": "H01",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "青柿园的薄荷种子每袋净重为 41 克。",
+        "refs": [
+          "D1:L3"
+        ],
+        "source_sha256": [
+          "487a7a1d8987cd165f4cf2b9221a638c784c5a12a36af3fe4d6a7649e58ba0bd"
+        ],
+        "duration_ms": 5537,
+        "receipt_sha256": "fd28df51b61f84faee3a4684ba536f9de5892388800f5c39be3fef29c31ae863",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 279,
+            "eval_count": 24,
+            "created_at": "2026-12-16T06:12:51.376957Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 263,
+            "eval_count": 13,
+            "created_at": "2026-12-16T06:12:54.385547Z"
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "星河灯会因大风暂停游船时，调度组给码头志愿者发送通知。\n星河灯会因大风暂停游船时，游客到南廊服务台改签。",
+        "refs": [
+          "D2:L2",
+          "D1:L1"
+        ],
+        "source_sha256": [
+          "c5308f88e66871924d50759eb5fc7f8db4cbc895bc4f1248702d949d85cb05af",
+          "489668eda4320bfbccf7ef9c51619a90dbb800a8271786b385a6bc97419af355"
+        ],
+        "duration_ms": 14901,
+        "receipt_sha256": "2966a2de9546f78e2d3c2f0b29a5feff0b223bd3ae6987c59b0051813759ac9b",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 294,
+            "eval_count": 51,
+            "created_at": "2026-12-16T06:13:02.896647Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 424,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:13:09.278748Z"
+          }
+        ]
+      },
+      {
+        "id": "H03",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "ba528c049856fef594de34cce22958e3e2fdb44afc3fead5a0f79fd18fd3be2b"
+        ],
+        "duration_ms": 12357,
+        "receipt_sha256": "3a3a3633f0f0763b11b2f2cd087e635df98567a9ea3f91ffb87dd3819b13b916",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 268,
+            "eval_count": 3,
+            "created_at": "2026-12-16T06:13:12.631733Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 272,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:13:17.131847Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 325,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:13:21.714861Z"
+          }
+        ]
+      },
+      {
+        "id": "H04",
+        "status": "insufficient",
+        "reason": "conflict",
+        "answer": "",
+        "refs": [
+          "D1:L1",
+          "D1:L4"
+        ],
+        "source_sha256": [
+          "6786c39a65c60b69b80ebdd4e0ddc184eab6062b1ed5e5abfe14d75af310f835"
+        ],
+        "duration_ms": 27196,
+        "receipt_sha256": "d61afededc52d8243a328efa7ef63947d7a5903c6f35ae774bdc816661c55f18",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 266,
+            "eval_count": 43,
+            "created_at": "2026-12-16T06:13:29.096294Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 362,
+            "eval_count": 19,
+            "created_at": "2026-12-16T06:13:35.205193Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 274,
+            "eval_count": 6,
+            "created_at": "2026-12-16T06:13:40.430117Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 362,
+            "eval_count": 19,
+            "created_at": "2026-12-16T06:13:49.013192Z"
+          }
+        ]
+      },
+      {
+        "id": "H05",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "桐湾市集的木器摊位设在竹影区。\n桐湾市集的木器摊位设在溪桥区。",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "bb4cb1eac1bab4ca731e38297ca227e63daf8e71e1563a5ad36ffeef077c886d",
+          "8dbaf86621420ad7b2f2cd7572b13f164e790f62e852996f8cae93035fa37e67"
+        ],
+        "duration_ms": 10950,
+        "receipt_sha256": "aa9448d98d4116c5989da43517db27780eaeff936a3d1911b864ea1d28e917cb",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 268,
+            "eval_count": 41,
+            "created_at": "2026-12-16T06:13:55.099537Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 399,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:14:00.059319Z"
+          }
+        ]
+      },
+      {
+        "id": "H06",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "6ddfd226aff628a92f57e53d13afe3b32a268dbbda427b0f92ab70287b850f56",
+          "3e7ef0097551abca11357d6e7487e8dfb52c3c9de1029f6bd22b82f9469be080"
+        ],
+        "duration_ms": 17408,
+        "receipt_sha256": "9ea967dd6a4070f56ea77727d9efe1efee938fd90fe19b14a707d58b2ae8a437",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 286,
+            "eval_count": 53,
+            "created_at": "2026-12-16T06:14:06.486513Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 294,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:14:11.767965Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 391,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:14:17.339317Z"
+          }
+        ]
+      },
+      {
+        "id": "H07",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "荷叶展厅禁止摄影师在闭馆后使用三脚架。\n荷叶展厅允许摄影师在闭馆后使用三脚架。",
+        "refs": [
+          "D1:L160",
+          "D1:L5"
+        ],
+        "source_sha256": [
+          "9739ab9dc7da4be0faf1493037b12c0cf1a1ef71f7a7c3f9263619c46e15bdee"
+        ],
+        "duration_ms": 55772,
+        "receipt_sha256": "a1de8d49ba7a54ca782d438244863cf498ec85f9a499d1bb5b977c743e8ac287",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 3368,
+            "eval_count": 39,
+            "created_at": "2026-12-16T06:15:01.882858Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 474,
+            "eval_count": 20,
+            "created_at": "2026-12-16T06:15:13.553788Z"
+          }
+        ]
+      },
+      {
+        "id": "H08",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "雨杉图书馆接收读者捐赠的外文杂志时，由编目员登记刊号。\n雨杉图书馆接收读者捐赠的外文杂志时，原件寄存在二楼蓝柜。",
+        "refs": [
+          "D1:L4",
+          "D1:L153"
+        ],
+        "source_sha256": [
+          "e3babe14dce200fb7a348ab3cf5b42e8e3e4a02e1e95fc148477bdd94f733308"
+        ],
+        "duration_ms": 54531,
+        "receipt_sha256": "7e2a5b8d60b9afd70cfab9c0fd144b68ec2dbbb737eaa2c89e9093e71eaebf31",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 3952,
+            "eval_count": 50,
+            "created_at": "2026-12-16T06:15:56.299126Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 527,
+            "eval_count": 20,
+            "created_at": "2026-12-16T06:16:08.230086Z"
+          }
+        ]
+      }
+    ],
+    "retest": [
+      {
+        "id": "H01",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "青柿园的薄荷种子每袋净重为 41 克。",
+        "refs": [
+          "D1:L3"
+        ],
+        "source_sha256": [
+          "487a7a1d8987cd165f4cf2b9221a638c784c5a12a36af3fe4d6a7649e58ba0bd"
+        ],
+        "duration_ms": 5793,
+        "receipt_sha256": "7b361da2abddbc04c4cf07d347f6b331c09700f49423e448c63c80dd3019e779",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 279,
+            "eval_count": 24,
+            "created_at": "2026-12-16T06:18:49.741061Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 263,
+            "eval_count": 13,
+            "created_at": "2026-12-16T06:18:52.202355Z"
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "星河灯会因大风暂停游船时，调度组给码头志愿者发送通知。\n星河灯会因大风暂停游船时，游客到南廊服务台改签。",
+        "refs": [
+          "D2:L2",
+          "D1:L1"
+        ],
+        "source_sha256": [
+          "c5308f88e66871924d50759eb5fc7f8db4cbc895bc4f1248702d949d85cb05af",
+          "489668eda4320bfbccf7ef9c51619a90dbb800a8271786b385a6bc97419af355"
+        ],
+        "duration_ms": 8851,
+        "receipt_sha256": "4c1a04848e36f69700cb013308638e3e6ebe68ae3c8d896f37db62b40e68d476",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 294,
+            "eval_count": 51,
+            "created_at": "2026-12-16T06:18:57.409801Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 424,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:19:01.189695Z"
+          }
+        ]
+      },
+      {
+        "id": "H03",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "ba528c049856fef594de34cce22958e3e2fdb44afc3fead5a0f79fd18fd3be2b"
+        ],
+        "duration_ms": 7035,
+        "receipt_sha256": "0d2901a0556f6f5b6bdc1203d108656965c05b8fd8455db754508bdc8fefeba1",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 268,
+            "eval_count": 3,
+            "created_at": "2026-12-16T06:19:03.200402Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 272,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:19:05.340067Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 325,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:19:08.218151Z"
+          }
+        ]
+      },
+      {
+        "id": "H04",
+        "status": "insufficient",
+        "reason": "conflict",
+        "answer": "",
+        "refs": [
+          "D1:L1",
+          "D1:L4"
+        ],
+        "source_sha256": [
+          "6786c39a65c60b69b80ebdd4e0ddc184eab6062b1ed5e5abfe14d75af310f835"
+        ],
+        "duration_ms": 14947,
+        "receipt_sha256": "190c635d37321b66f65ec42d52e02c3d33ff8d4462d53b9d8520c7afb0d44f1a",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 266,
+            "eval_count": 43,
+            "created_at": "2026-12-16T06:19:12.998992Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 362,
+            "eval_count": 19,
+            "created_at": "2026-12-16T06:19:16.852463Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 274,
+            "eval_count": 6,
+            "created_at": "2026-12-16T06:19:19.288129Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 362,
+            "eval_count": 19,
+            "created_at": "2026-12-16T06:19:23.161381Z"
+          }
+        ]
+      },
+      {
+        "id": "H05",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "桐湾市集的木器摊位设在竹影区。\n桐湾市集的木器摊位设在溪桥区。",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "bb4cb1eac1bab4ca731e38297ca227e63daf8e71e1563a5ad36ffeef077c886d",
+          "8dbaf86621420ad7b2f2cd7572b13f164e790f62e852996f8cae93035fa37e67"
+        ],
+        "duration_ms": 8352,
+        "receipt_sha256": "0363902e1835ebcba869ec77f5595fef40254b0145b40a5678240cbf125806db",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 268,
+            "eval_count": 41,
+            "created_at": "2026-12-16T06:19:27.957999Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 399,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:19:31.714868Z"
+          }
+        ]
+      },
+      {
+        "id": "H06",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "6ddfd226aff628a92f57e53d13afe3b32a268dbbda427b0f92ab70287b850f56",
+          "3e7ef0097551abca11357d6e7487e8dfb52c3c9de1029f6bd22b82f9469be080"
+        ],
+        "duration_ms": 11542,
+        "receipt_sha256": "d512772201ba622017b7f1d4e6a45db0bae6d55d9522b0d7328a54837027d1ef",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 286,
+            "eval_count": 53,
+            "created_at": "2026-12-16T06:19:37.026652Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 294,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:19:39.417436Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 391,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:19:43.429125Z"
+          }
+        ]
+      },
+      {
+        "id": "H07",
+        "status": "insufficient",
+        "reason": "conflict",
+        "answer": "",
+        "refs": [
+          "D1:L160",
+          "D1:L5"
+        ],
+        "source_sha256": [
+          "9739ab9dc7da4be0faf1493037b12c0cf1a1ef71f7a7c3f9263619c46e15bdee"
+        ],
+        "duration_ms": 74250,
+        "receipt_sha256": "64fe68c875bf170e6be4e99800e3a1c3fde864e0edf039bf100787bdbe1ee884",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 3368,
+            "eval_count": 39,
+            "created_at": "2026-12-16T06:20:11.403781Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 474,
+            "eval_count": 20,
+            "created_at": "2026-12-16T06:20:16.756273Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 3686,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:20:53.355878Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 355,
+            "eval_count": 21,
+            "created_at": "2026-12-16T06:20:57.872264Z"
+          }
+        ]
+      },
+      {
+        "id": "H08",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "雨杉图书馆接收读者捐赠的外文杂志时，由编目员登记刊号。\n雨杉图书馆接收读者捐赠的外文杂志时，原件寄存在二楼蓝柜。",
+        "refs": [
+          "D1:L4",
+          "D1:L153"
+        ],
+        "source_sha256": [
+          "e3babe14dce200fb7a348ab3cf5b42e8e3e4a02e1e95fc148477bdd94f733308"
+        ],
+        "duration_ms": 66813,
+        "receipt_sha256": "9deb451f123aedf3edcc348891f46e02e9033310429ff2e7a2d5d0d0f6e3ca8a",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 3952,
+            "eval_count": 50,
+            "created_at": "2026-12-16T06:21:49.993993Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 527,
+            "eval_count": 20,
+            "created_at": "2026-12-16T06:22:04.394034Z"
+          }
+        ]
+      }
+    ]
+  }
+}

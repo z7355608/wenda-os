@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>纠错与复验 · 闻达</title>
+  <link rel="stylesheet" href="/console/assets/knowledge.css">
+  <link rel="stylesheet" href="/console/assets/recheck.css">
+  <script defer src="/console/assets/lucide.min.js"></script>
+  <script defer src="/console/assets/recheck.js"></script>
+</head>
+<body>
+<aside id="rail" aria-label="主导航">
+  <button id="close-rail" class="icon" aria-label="关闭侧栏"><i data-lucide="x"></i></button>
+  <a class="brand" href="/console/knowledge"><span><i data-lucide="layers-2"></i></span>闻达</a>
+  <nav class="areas">
+    <a href="/console/knowledge"><i data-lucide="book-open"></i>知识工作区</a>
+    <a href="/console/chat"><i data-lucide="messages-square"></i>自由对话</a>
+    <a href="/console/recheck" aria-current="page"><i data-lucide="list-restart"></i>纠错与复验</a>
+    <a href="/console/lab"><i data-lucide="flask-conical"></i>模型实验室</a>
+    <a href="/console/system"><i data-lucide="settings-2"></i>系统管理</a>
+  </nav>
+  <nav class="shortcuts">
+    <a href="/console/knowledge?demo=1"><i data-lucide="book-open-check"></i>体验核验</a>
+    <a href="/console/knowledge?search=1"><i data-lucide="search"></i>检索原文</a>
+    <a href="/console/knowledge"><i data-lucide="panels-top-left"></i>工作台</a>
+    <a href="/console/knowledge?library=1"><i data-lucide="folder"></i>我的资料</a>
+    <a href="/console/knowledge?history=1"><i data-lucide="list-checks"></i>核验记录</a>
+  </nav>
+  <div class="local"><i data-lucide="hard-drive"></i>数据保存在本机</div>
+</aside>
+<div id="shade" hidden></div>
+<div id="desk">
+  <header>
+    <button id="toggle" class="icon" aria-controls="rail" aria-label="显示或隐藏侧栏"><i data-lucide="panel-left"></i></button>
+    <a class="crumb" href="/console/knowledge">知识工作区</a>
+    <a id="crumb-title" href="/console/recheck">纠错与复验</a>
+    <a id="back" href="/console/knowledge?history=1">核验记录<i data-lucide="arrow-up-right"></i></a>
+  </header>
+  <main>
+    <div id="notice" role="alert" hidden><span id="error"></span><button id="read">重新读取</button></div>
+    <p id="loading" class="muted" role="status">正在读取记录…</p>
+    <section id="list" hidden>
+      <div class="row heading"><h1>纠错与复验</h1><small id="count"></small></div>
+      <nav id="history" aria-label="复验历史"></nav>
+      <p id="blank" hidden>还没有人工修正。可从<a href="/console/knowledge?history=1">核验记录</a>选择一个问题。</p>
+      <div id="paging" hidden><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></div>
+    </section>
+    <section id="record" hidden>
+      <div class="row heading">
+        <a class="backlink" href="/console/recheck"><i data-lucide="arrow-left"></i>复验历史</a>
+        <label id="version-field" hidden>修正记录<select id="version"></select></label>
+      </div>
+      <h1 id="question"></h1>
+      <div id="files"></div>
+      <div id="comparison">
+        <section class="panel">
+          <h2><i data-lucide="file-text"></i>原始核验</h2>
+          <div id="original-result"></div>
+          <small id="baseline"></small>
+        </section>
+        <form id="correction-form" class="panel">
+          <h2><i data-lucide="pen-line"></i>人工修正</h2>
+          <label>预期结论
+            <select id="expected">
+              <option value="supported">有原文支持</option>
+              <option value="insufficient">证据不足</option>
+              <option value="conflict">资料冲突</option>
+            </select>
+          </label>
+          <section id="picker">
+            <div class="row"><label for="search" id="prompt"></label><small id="chosen"></small></div>
+            <input id="search" type="search" placeholder="搜索原文或行号">
+            <div id="lines"></div>
+            <div id="picked" aria-label="已选原文"></div>
+          </section>
+          <label for="reason">修正依据</label>
+          <textarea id="reason" required maxlength="2000" rows="3" placeholder="写明适用条件或缺少的证据"></textarea>
+          <small>只保存到本机。不会调用模型，也不会加入实验或训练。</small>
+          <p id="validation" role="alert"></p>
+          <div class="row actions">
+            <button type="button" id="discard" hidden>取消</button>
+            <button id="save" class="primary">保存修正</button>
+          </div>
+        </form>
+        <section id="expectation" class="panel" hidden>
+          <h2><i data-lucide="pen-line"></i>人工预期</h2>
+          <div id="expected-result"></div>
+          <button id="new-correction">另存修正</button>
+        </section>
+        <section id="actual" class="panel" hidden>
+          <h2><i data-lucide="scan-line"></i>复验结果</h2>
+          <div id="actual-result"></div>
+        </section>
+      </div>
+      <section id="controls" hidden>
+        <div class="row">
+          <div class="outcome" aria-live="polite"><strong id="verdict"></strong><span id="explanation"></span></div>
+          <button id="start" class="primary">按原资料复验</button>
+          <button id="stop" hidden>停止复验</button>
+        </div>
+        <small id="model"></small>
+      </section>
+      <section id="older" hidden>
+        <h2>此前复验</h2>
+        <div id="previous"></div>
+      </section>
+    </section>
+  </main>
+</div>
+</body>
+</html>

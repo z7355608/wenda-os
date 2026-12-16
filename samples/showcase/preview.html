@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>闻达 · 核验回放</title>
+<style>
+{{knowledge.css}}
+{{discovery.css}}
+body{display:block;margin:0;height:auto;overflow:auto;background:#fff}
+#preview{max-width:1024px;margin:0 auto;padding:clamp(20px,5vh,56px) 24px}
+#preview .brand{margin:0 0 28px}
+#preview .brand small{margin-left:auto;font-size:12px;font-weight:400}
+#preview h1{font-size:clamp(22px,3vw,31px);margin:0 0 24px}
+#showcase{margin-bottom:8px}
+#preview .next{color:#3b5d57;border-top:1px solid #dde9e5;padding:16px 0;font-size:14px;line-height:1.8}
+.next summary{cursor:pointer;color:#08675c}.next p{padding-top:8px}
+.next code{background:#f2f6f5;padding:3px 5px;border-radius:4px}
+@media(max-width:620px){#preview{padding:22px 12px}#preview .brand{margin-bottom:18px}}
+</style>
+<body>
+<div id="preview">
+  <div class="brand"><span><i data-lucide="layers-2"></i></span>闻达<small>Wenda OS &nbsp; / &nbsp; 本机回放</small></div>
+  <h1>文件改了一行，答案变了吗？</h1>
+  <section id="showcase" aria-label="四个合成资料案例"></section>
+  <details class="next"><summary>如何用自己的文件和模型核验？</summary>
+    <p>这是随源码提供的离线回放，展示本机模型在四份合成案例上的真实运行记录。展开模型名可看调用过程。</p>
+    <p>在解压后的闻达目录运行 <code>python3 start.py --with-ollama</code>。macOS 也可双击「启动闻达与本机模型.command」。实时核验需要预先安装 Ollama 和本地对话模型。</p>
+    <p>打开工作台，换一个天数核验，或直接放入两版文件。每处引用都能回到原文。发现答错时，可在「纠错与复验」留下判断，按原问题和原资料重跑。</p>
+  </details>
+</div>
+<script type="application/json" id="offline-replay">{{replay.json}}</script>
+<script type="application/json" id="offline-error">{{wrong-answer.json}}</script>
+<script>/* {{lucide.LICENSE}} */
+{{lucide.min.js}}
+</script>
+<script>{{discovery.js}}</script>
+</body></html>

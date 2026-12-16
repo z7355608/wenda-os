@@ -1,0 +1,68 @@
+name: Wenda OS checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Run all checks or repeat one platform
+        type: choice
+        required: true
+        default: all
+        options: [all, linux, windows, docker]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wenda-check-${{ github.ref }}-${{ inputs.target }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'all' && '["linux","windows","docker"]' || format('["{0}"]', inputs.target)) }}
+    runs-on: ${{ matrix.target == 'windows' && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      WENDA_KNOWLEDGE_MODEL: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the container with synthetic data and no runtime network
+        if: matrix.target == 'docker'
+        run: |
+          docker compose config --quiet
+          bash scripts/docker_smoke.sh
+      - uses: actions/setup-python@v5
+        if: matrix.target != 'docker'
+        with:
+          python-version: "3.11"
+      - name: Package and extract UTF-8 source paths
+        if: matrix.target != 'docker'
+        run: |
+          python -m pip install --only-binary=:all: --retries 1 -r requirements/requirements-next.txt
+          python scripts/build_release.py
+          python -m zipfile -e dist/wenda-source.zip "CI 闻达"
+      - name: Check the Windows entry point without launching a service
+        if: matrix.target == 'windows'
+        working-directory: CI 闻达/wenda
+        run: .\start.cmd --help
+      - name: Verify the extracted package and start an empty local workspace
+        if: matrix.target != 'docker'
+        working-directory: CI 闻达/wenda
+        run: python scripts/check_release.py --archive ../../dist/wenda-source.zip
+      - name: Run offline tests from the extracted source only
+        if: matrix.target != 'docker'
+        working-directory: CI 闻达/wenda
+        run: >-
+          python -m pytest -q -rs -p no:cacheprovider
+          tests/test_release.py tests/test_release_portability.py tests/test_showcase.py
+          tests/test_knowledge_workspace.py tests/test_phase6_open_source_readiness.py

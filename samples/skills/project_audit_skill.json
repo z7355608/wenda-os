@@ -1,0 +1,41 @@
+{
+  "schema_version": "wenda-os.skill.sample.v1",
+  "name": "Open Source Project Audit",
+  "status": "draft",
+  "version": "0.1.0",
+  "description": "Sample SkillPackage manifest for auditing a local open-source project with private knowledge and evidence records.",
+  "steps": [
+    {
+      "name": "Collect evidence",
+      "instruction": "Retrieve project documents, records, and architecture notes."
+    },
+    {
+      "name": "Assess architecture",
+      "instruction": "Identify preserved value, outdated design points, and migration boundaries."
+    },
+    {
+      "name": "Write deliverable",
+      "instruction": "Produce a citation-backed summary with risks and next steps."
+    }
+  ],
+  "required_tools": [
+    "search_knowledge"
+  ],
+  "required_context": [
+    "document_chunk",
+    "evidence_record",
+    "decision_record"
+  ],
+  "eval_cases": [
+    "eval_default_grounding"
+  ],
+  "failure_modes": [
+    "insufficient_evidence",
+    "missing_citations",
+    "unsafe_tool_request"
+  ],
+  "provenance": {
+    "sample_only": true,
+    "exports_private_document_text": false
+  }
+}

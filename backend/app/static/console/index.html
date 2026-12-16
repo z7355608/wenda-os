@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型实验室 · 闻达</title><link rel="stylesheet" href="/console/assets/workbench.css">
+<script src="/console/assets/lucide.min.js" defer></script><script src="/console/assets/workbench.js" defer></script></head>
+<body>
+<div class="app" id="console-root">
+  <aside id="sidebar" aria-label="主导航">
+    <div class="brandrow">
+      <a class="identity" href="/console/knowledge" aria-label="闻达本地工作台"><span class="appmark"><i data-lucide="layers-2"></i></span>闻达</a>
+      <button id="sidebar-close" class="icon" aria-label="关闭侧栏" type="button"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="destinations" aria-label="工作区">
+      <a href="/console/knowledge"><i data-lucide="book-open"></i>知识工作区</a>
+      <a href="/console/chat"><i data-lucide="messages-square"></i>自由对话</a>
+      <a href="/console/recheck"><i data-lucide="list-restart"></i>纠错与复验</a>
+      <a href="/console/lab" aria-current="page"><i data-lucide="flask-conical"></i>模型实验室</a>
+      <a href="/console/system"><i data-lucide="settings-2"></i>系统管理</a>
+    </nav>
+    <div class="navgroup">模型对照</div>
+    <nav class="subnav" aria-label="模型对照">
+      <button data-page="tasks" class="active"><i data-lucide="square-check-big"></i><span>任务</span><b id="n-tasks"></b></button>
+      <button data-page="failures"><i data-lucide="scan-search"></i><span>失败分析</span><b id="n-failures"></b></button>
+      <button data-page="samples"><i data-lucide="clipboard-check"></i><span>样本审核</span><b id="n-samples"></b></button>
+      <button data-page="versions"><i data-lucide="box"></i><span>训练版本</span><b id="n-versions"></b></button>
+      <button data-page="validations"><i data-lucide="git-compare-arrows"></i><span>版本验证</span><b id="n-validations"></b></button>
+    </nav>
+    <div class="navgroup">资料与记录</div>
+    <nav class="subnav" aria-label="资料与记录"><button data-page="datasets"><i data-lucide="archive"></i><span>数据交付</span></button><button data-page="history"><i data-lucide="history"></i><span>历史验收样例</span></button></nav>
+    <div class="local"><i data-lucide="hard-drive"></i>数据保存在本机</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <main class="workspace">
+    <header class="toolbar">
+      <button id="sidebar-toggle" class="icon" title="显示或隐藏侧栏" aria-controls="sidebar" aria-label="显示或隐藏侧栏" aria-expanded="true"><i data-lucide="panel-left"></i></button>
+      <h1 id="page-title">任务</h1><div class="spacer"></div>
+      <label class="search"><i data-lucide="search"></i><input id="search" type="search" aria-controls="body" aria-keyshortcuts="Control+f Meta+f" placeholder="搜索任务" aria-label="搜索"></label>
+      <button id="refresh" class="icon" title="刷新" aria-label="刷新"><i data-lucide="refresh-cw"></i></button>
+      <button id="primary" class="primary"><i data-lucide="plus"></i><span>新建任务</span></button>
+    </header>
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <div class="body" id="body"><section class="loading" role="status">正在读取本地记录…</section></div>
+    <footer class="statusbar"><span id="statusline">本地工作空间</span><span id="evidence-status">尚未验证模型提升</span></footer>
+  </main>
+</div>
+<dialog id="sheet" aria-labelledby="sheet-title"><form id="sheet-form">
+  <div class="sheethead"><h2 id="sheet-title"></h2><button type="button" class="icon" id="sheet-close" title="关闭" aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <div class="sheetcontent" id="sheet-content"></div>
+  <div class="formerror" id="formerror" role="alert" hidden></div>
+  <div class="sheetfooter"><span id="save-state" role="status"></span><button type="button" class="secondary" id="sheet-cancel">取消</button><button type="submit" class="primary" id="sheet-submit">保存</button></div>
+</form></dialog>
+<dialog id="discard" aria-labelledby="discard-title"><h2 id="discard-title">放弃未保存的修改？</h2><p>关闭后，这次填写的内容不会保存。</p><div class="sheetfooter"><button class="secondary" id="keep-editing">继续编辑</button><button class="destructive" id="discard-editing">放弃修改</button></div></dialog>
+<div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+</body></html>

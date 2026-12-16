@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>系统管理 · 闻达</title>
+    <link rel="stylesheet" href="/console/assets/workbench.css" />
+    <link rel="stylesheet" href="/console/assets/console.css" />
+    <script src="/console/assets/lucide.min.js" defer></script>
+    <script src="/console/assets/console.js" defer></script>
+  </head>
+  <body>
+<div class="app system" id="console-root">
+  <aside id="sidebar" aria-label="主导航">
+    <div class="brandrow">
+      <a class="identity" href="/console/knowledge" aria-label="闻达本地工作台"><span class="appmark"><i data-lucide="layers-2"></i></span>闻达</a>
+      <button id="sidebar-close" class="icon" aria-label="关闭侧栏" type="button"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="destinations" aria-label="工作区">
+      <a href="/console/knowledge"><i data-lucide="book-open"></i>知识工作区</a>
+      <a href="/console/chat"><i data-lucide="messages-square"></i>自由对话</a>
+      <a href="/console/recheck"><i data-lucide="list-restart"></i>纠错与复验</a>
+      <a href="/console/lab"><i data-lucide="flask-conical"></i>模型实验室</a>
+      <a href="/console/system" aria-current="page"><i data-lucide="settings-2"></i>系统管理</a>
+    </nav>
+    <div class="navgroup">运行与证据</div>
+    <nav class="subnav" aria-label="运行与证据">
+      <a href="#overview"><i data-lucide="layout-dashboard"></i>系统概览</a>
+      <a href="#goal-workspace"><i data-lucide="list-checks"></i>目标与运行</a>
+      <a href="#run-timeline"><i data-lucide="history"></i>运行时间线</a>
+      <a href="#trace-console"><i data-lucide="route"></i>执行追踪</a>
+      <a href="#record-ledger"><i data-lucide="notebook-text"></i>记录账本</a>
+      <a href="#evidence-graph"><i data-lucide="network"></i>证据关系</a>
+      <a href="#context-inspector"><i data-lucide="layers"></i>上下文详情</a>
+    </nav>
+    <div class="navgroup">治理与评估</div>
+    <nav class="subnav" aria-label="治理与评估">
+      <a href="#approval-inbox"><i data-lucide="inbox"></i>待办审批</a>
+      <a href="#skill-foundry"><i data-lucide="blocks"></i>技能管理</a>
+      <a href="#tool-governance"><i data-lucide="wrench"></i>工具治理</a>
+      <a href="#eval-dashboard"><i data-lucide="chart-no-axes-combined"></i>评估记录</a>
+    </nav>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <main class="workspace">
+    <header class="toolbar">
+      <button id="sidebar-toggle" class="icon" title="显示或隐藏侧栏" aria-controls="sidebar" aria-label="显示或隐藏侧栏" aria-expanded="true"><i data-lucide="panel-left"></i></button>
+      <h1>系统管理</h1>
+      <div class="spacer"></div>
+      <span id="console-status" role="status" class="muted">正在读取</span>
+      <button class="icon" id="refresh-button" type="button" aria-label="刷新" title="刷新"><i data-lucide="refresh-cw"></i></button>
+      <a class="secondary" href="/api/docs"><i data-lucide="book-text"></i>接口文档</a>
+    </header>
+    <div class="content">
+        <section id="overview" class="panel">
+          <div class="panel-heading">
+            <h2>系统概览</h2>
+          </div>
+          <div id="overview-grid" class="metric-grid"></div>
+          <div class="subheading">
+            <h3>最近运行</h3>
+            <a href="/console/system#goal-workspace" data-panel>查看全部运行<i data-lucide="arrow-right"></i></a>
+          </div>
+          <div id="recent-runs" aria-live="polite"></div>
+          <div class="subheading"><h3>能力与评估</h3></div>
+          <div id="capacity-grid" class="metric-grid"></div>
+          <div id="manifest-capabilities" class="table-wrap"></div>
+        </section>
+
+        <section id="goal-workspace" class="panel">
+          <div class="panel-heading">
+            <h2>目标与运行</h2>
+            <span id="run-total" role="status"></span>
+          </div>
+          <div class="run-filters">
+            <label class="search"><i data-lucide="search"></i>
+              <input id="run-search" type="search" aria-controls="run-list" aria-label="搜索运行" placeholder="搜索问题、文件、模型或编号">
+            </label>
+            <select id="run-filter" aria-label="按状态筛选" aria-controls="run-list">
+              <option value="">全部状态</option>
+              <option value="attention">需要关注</option>
+              <option value="failed">失败</option>
+              <option value="insufficient">证据不足</option>
+              <option value="conflict">来源冲突</option>
+              <option value="active">进行中</option>
+              <option value="completed">已完成</option>
+              <option value="stopped">停止或中断</option>
+            </select>
+          </div>
+          <div id="run-list" class="table-wrap"></div>
+        </section>
+
+        <section id="run-timeline" class="panel">
+          <div class="panel-heading">
+            <h2>运行时间线</h2>
+            <span id="selected-run-label">未选择运行</span>
+          </div>
+          <div id="run-summary" aria-live="polite"></div>
+          <div id="run-actions" class="action-row"></div>
+          <div id="checkpoint-list" class="timeline"></div>
+        </section>
+
+        <section id="trace-console" class="panel">
+          <div class="panel-heading">
+            <h2>执行追踪</h2>
+            <span>检索路径、材料切片、引用与证据验证。</span>
+          </div>
+          <div id="trace-detail" class="trace-detail"></div>
+        </section>
+
+        <section id="record-ledger" class="panel">
+          <div class="panel-heading">
+            <h2>记录账本</h2>
+            <span>只追加的记录及其依赖和来源。</span>
+          </div>
+          <div id="record-ledger-table" class="table-wrap"></div>
+        </section>
+
+        <section id="evidence-graph" class="panel">
+          <div class="panel-heading">
+            <h2>证据关系</h2>
+            <span>结论、证据、记录与来源切片。</span>
+          </div>
+          <div id="evidence-graph-canvas" class="graph-wrap"></div>
+        </section>
+
+        <section id="context-inspector" class="panel">
+          <div class="panel-heading">
+            <h2>上下文详情</h2>
+            <span>策略、预算、来源与质量检查。</span>
+          </div>
+          <div id="context-quality" class="metric-grid"></div>
+          <div id="context-packets" class="table-wrap"></div>
+        </section>
+
+        <section id="approval-inbox" class="panel">
+          <div class="panel-heading">
+            <h2>待办审批</h2>
+            <span>受限动作需要审批，危险动作保持阻断。</span>
+          </div>
+          <div id="approval-list" class="table-wrap"></div>
+        </section>
+
+        <section id="skill-foundry" class="panel">
+          <div class="panel-heading">
+            <h2>技能管理</h2>
+            <span>技能包、版本、评估和执行记录。</span>
+          </div>
+          <div id="skill-list" class="table-wrap"></div>
+        </section>
+
+        <section id="tool-governance" class="panel">
+          <div class="panel-heading">
+            <h2>工具治理</h2>
+            <span>工具权限与安全边界。</span>
+          </div>
+          <div id="tool-list" class="table-wrap"></div>
+        </section>
+
+        <section id="eval-dashboard" class="panel">
+          <div class="panel-heading">
+            <h2>评估记录</h2>
+            <span>用例、回归及模型和上下文对比记录。</span>
+          </div>
+          <div id="eval-metrics" class="metric-grid"></div>
+          <div id="eval-runs" class="table-wrap"></div>
+        </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

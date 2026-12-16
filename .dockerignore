@@ -1,0 +1,36 @@
+# Only runtime files and the named public samples and preview enter the context.
+**
+!Dockerfile
+!requirements/requirements-next.txt
+!requirements/requirements-handoff.txt
+!scripts/verify_trl_handoff.py
+!backend/__init__.py
+!backend/app/*/*.py
+!backend/app/*.py
+!backend/app/knowledge/local_ocr.swift
+!backend/app/static/console/*.html
+!backend/app/static/console/assets/*.css
+!backend/app/static/console/assets/*.js
+!backend/app/static/console/assets/lucide.LICENSE
+!backend/app/static/console/assets/replay.json
+!backend/app/static/console/assets/wrong-answer.json
+!docs/LOCAL_START.md
+!docs/preview.png
+!samples/knowledge/wenda_os_phase6_sample.md
+!samples/reader/v1/README.md
+!samples/reader/v2/README.md
+!samples/showcase/cases.json
+!licence
+!NOTICE.md
+# Explicitly block runtime and developer material even in source directories.
+**/.*
+**/__pycache__
+**/*.pyc
+**/*.sqlite*
+**/*.db*
+**/outputs
+**/data
+**/node_modules
+**/.env*
+**/*.pem
+**/*.key

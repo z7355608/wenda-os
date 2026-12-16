@@ -1,0 +1,510 @@
+{
+  "input_sha256": "bebdbbf3039825327acb1d6905de65f9273f87ecdebb784df211029bd546483d",
+  "model": "qwen3:8b",
+  "runs": {
+    "first": [
+      {
+        "id": "N01",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "周六下午，已预约的个人读者须在晴川窗口领取阅览牌。",
+        "refs": [
+          "D1:L3"
+        ],
+        "source_sha256": [
+          "0f82f0792f9bff56abe89d5e3e450915c5b9dddf2f25498eb9fb16f432fbeb51"
+        ],
+        "duration_ms": 11545,
+        "receipt_sha256": "e47a00da0f86579bcc5126b4bab9cfee2d671034a7a65ade7838d604f132c2ef",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 282,
+            "eval_count": 24,
+            "created_at": "2026-12-16T06:28:17.906742Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 343,
+            "eval_count": 13,
+            "created_at": "2026-12-16T06:28:23.24244Z"
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "0fa47484507ac126eed3e4dd4941566c5a95a4d11ce98de5d65ecca4245e034d"
+        ],
+        "duration_ms": 70873,
+        "receipt_sha256": "718ecaa8f88f83b180d041134f00e0b07fd4d452844f2917ce695523eeaab0c6",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 290,
+            "eval_count": 26,
+            "created_at": "2026-12-16T06:28:40.764246Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:29:02.601111Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 298,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:29:14.463366Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:29:34.141245Z"
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "f77f02d5862340c7d25fedccc4a5edbc70673e4ee064f57f30d9aba9e53d35cf",
+          "7f3053a9d27191353e8798554edc530a9707cbb719322f00a3a0d733db7dbe79"
+        ],
+        "duration_ms": 75527,
+        "receipt_sha256": "c7a4a4855ec465a9e7be576b605ee2472d778f092dccb73c13d94ebe0784934c",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 347,
+            "eval_count": 37,
+            "created_at": "2026-12-16T06:29:59.39342Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:30:25.37552Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 355,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:30:43.6629Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:30:49.363247Z"
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "按《栖弦社寄谱办法》2029年版，外埠会员须将归还的纸质乐谱寄往桂舟巷收件点。\n按《栖弦社寄谱办法》2030年版，外埠会员须将归还的纸质乐谱寄往晴汀街收件点。",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "148321cf7a976df4bea8d1ef3cd7aaa70c1bb1c3a96b4e5c9fb7dc508a5fe0c2",
+          "3af6c955bae9be9abc5762baf44ae7dff7701c9baecb227efea0e7e430ff9f39"
+        ],
+        "duration_ms": 36997,
+        "receipt_sha256": "2ff0932c452df96de8949bc29c49872818cb4aa55b9515ed68795b24565d68f0",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 370,
+            "eval_count": 83,
+            "created_at": "2026-12-16T06:31:02.621205Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 527,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:31:26.396298Z"
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "轻舟镇秋灯巡游开始前，志愿者须在石桥东侧集合。\n轻舟镇秋灯巡游结束后，志愿者须把手提灯交给器材员。",
+        "refs": [
+          "D1:L2",
+          "D2:L3"
+        ],
+        "source_sha256": [
+          "ed8e19923d716d964fcd6163744516a6dfe12b6c5a17a6b38be157a08d9353ed",
+          "889e41368d632c9e7bf77dddfc631973cd104a077d3bbc02de680c25ac3184fd"
+        ],
+        "duration_ms": 35922,
+        "receipt_sha256": "fec8ca945766db6f21fbb4d3488484617b5167b4e55528a647dd7971aad728c3",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 342,
+            "eval_count": 48,
+            "created_at": "2026-12-16T06:31:54.668027Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 486,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:32:02.793619Z"
+          }
+        ]
+      }
+    ],
+    "retest": [
+      {
+        "id": "N01",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "周六下午，已预约的个人读者须在晴川窗口领取阅览牌。",
+        "refs": [
+          "D1:L3"
+        ],
+        "source_sha256": [
+          "0f82f0792f9bff56abe89d5e3e450915c5b9dddf2f25498eb9fb16f432fbeb51"
+        ],
+        "duration_ms": 11314,
+        "receipt_sha256": "863fbcc1c8c95a6db8eb1a996a944a7c6ddd3f6e55c53b34d10b960ef061ffef",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 282,
+            "eval_count": 24,
+            "created_at": "2026-12-16T06:32:49.641443Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 343,
+            "eval_count": 13,
+            "created_at": "2026-12-16T06:32:54.239081Z"
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "0fa47484507ac126eed3e4dd4941566c5a95a4d11ce98de5d65ecca4245e034d"
+        ],
+        "duration_ms": 17939,
+        "receipt_sha256": "a958d4ace90b33c6acdb109bb3e891b498840f35eb91f217b16c92b938d7f573",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 290,
+            "eval_count": 26,
+            "created_at": "2026-12-16T06:32:59.606447Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:33:04.448848Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 298,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:33:08.315013Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:33:12.420779Z"
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "f77f02d5862340c7d25fedccc4a5edbc70673e4ee064f57f30d9aba9e53d35cf",
+          "7f3053a9d27191353e8798554edc530a9707cbb719322f00a3a0d733db7dbe79"
+        ],
+        "duration_ms": 23608,
+        "receipt_sha256": "e95bf59230e80d1539c565f42e41e3bc955c25a85e506c8460b0b8291ed9276d",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 347,
+            "eval_count": 37,
+            "created_at": "2026-12-16T06:33:19.260092Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:33:25.42661Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 355,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:33:29.797125Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:33:35.984012Z"
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "按《栖弦社寄谱办法》2029年版，外埠会员须将归还的纸质乐谱寄往桂舟巷收件点。\n按《栖弦社寄谱办法》2030年版，外埠会员须将归还的纸质乐谱寄往晴汀街收件点。",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "148321cf7a976df4bea8d1ef3cd7aaa70c1bb1c3a96b4e5c9fb7dc508a5fe0c2",
+          "3af6c955bae9be9abc5762baf44ae7dff7701c9baecb227efea0e7e430ff9f39"
+        ],
+        "duration_ms": 19389,
+        "receipt_sha256": "5fe8d33c46d8b11cb469f416b45ec6705f8fcf5051b4abac6749e3426520967b",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 370,
+            "eval_count": 83,
+            "created_at": "2026-12-16T06:33:47.830562Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 527,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:33:55.374118Z"
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "轻舟镇秋灯巡游开始前，志愿者须在石桥东侧集合。\n轻舟镇秋灯巡游结束后，志愿者须把手提灯交给器材员。",
+        "refs": [
+          "D1:L2",
+          "D2:L3"
+        ],
+        "source_sha256": [
+          "ed8e19923d716d964fcd6163744516a6dfe12b6c5a17a6b38be157a08d9353ed",
+          "889e41368d632c9e7bf77dddfc631973cd104a077d3bbc02de680c25ac3184fd"
+        ],
+        "duration_ms": 16076,
+        "receipt_sha256": "875dc4344930113061b62041fa1fe2bb2ce9797db74b99a847b71a3c275a3ff8",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 342,
+            "eval_count": 48,
+            "created_at": "2026-12-16T06:34:04.798876Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 486,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:34:11.650508Z"
+          }
+        ]
+      }
+    ],
+    "second-retest": [
+      {
+        "id": "N01",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "周六下午，已预约的个人读者须在晴川窗口领取阅览牌。",
+        "refs": [
+          "D1:L3"
+        ],
+        "source_sha256": [
+          "0f82f0792f9bff56abe89d5e3e450915c5b9dddf2f25498eb9fb16f432fbeb51"
+        ],
+        "duration_ms": 9439,
+        "receipt_sha256": "5c2ab7c9c79cf2d2674f65f4cfdcfc3faf71db81711092a753213a6a415d81c9",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 282,
+            "eval_count": 24,
+            "created_at": "2026-12-16T06:34:37.824931Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 343,
+            "eval_count": 13,
+            "created_at": "2026-12-16T06:34:42.436511Z"
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "status": "insufficient",
+        "reason": "insufficient_evidence",
+        "answer": "",
+        "refs": [],
+        "source_sha256": [
+          "0fa47484507ac126eed3e4dd4941566c5a95a4d11ce98de5d65ecca4245e034d"
+        ],
+        "duration_ms": 19703,
+        "receipt_sha256": "db801146a2016af0c3b383ebf045fe8240efd78931eae41c2815250741bad497",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 290,
+            "eval_count": 26,
+            "created_at": "2026-12-16T06:34:47.974941Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:34:53.12668Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 298,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:34:57.308437Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 10,
+            "created_at": "2026-12-16T06:35:02.321719Z"
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "status": "insufficient",
+        "reason": "conflict",
+        "answer": "",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "f77f02d5862340c7d25fedccc4a5edbc70673e4ee064f57f30d9aba9e53d35cf",
+          "7f3053a9d27191353e8798554edc530a9707cbb719322f00a3a0d733db7dbe79"
+        ],
+        "duration_ms": 24522,
+        "receipt_sha256": "538263ea3cb898c50525e788459ee65bae5dbde67ae597df21c87f623a9a4392",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 347,
+            "eval_count": 37,
+            "created_at": "2026-12-16T06:35:09.753047Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:35:16.073498Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 355,
+            "eval_count": 4,
+            "created_at": "2026-12-16T06:35:20.714674Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 441,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:35:26.960499Z"
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "按《栖弦社寄谱办法》2029年版，外埠会员须将归还的纸质乐谱寄往桂舟巷收件点。\n按《栖弦社寄谱办法》2030年版，外埠会员须将归还的纸质乐谱寄往晴汀街收件点。",
+        "refs": [
+          "D1:L2",
+          "D2:L1"
+        ],
+        "source_sha256": [
+          "148321cf7a976df4bea8d1ef3cd7aaa70c1bb1c3a96b4e5c9fb7dc508a5fe0c2",
+          "3af6c955bae9be9abc5762baf44ae7dff7701c9baecb227efea0e7e430ff9f39"
+        ],
+        "duration_ms": 19366,
+        "receipt_sha256": "f1da231a065e125f83f945fba043720e497fe343099ae032acf229dbc54451a8",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 370,
+            "eval_count": 83,
+            "created_at": "2026-12-16T06:35:39.407219Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 527,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:35:46.461864Z"
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "status": "completed",
+        "reason": "supported",
+        "answer": "轻舟镇秋灯巡游开始前，志愿者须在石桥东侧集合。\n轻舟镇秋灯巡游结束后，志愿者须把手提灯交给器材员。",
+        "refs": [
+          "D1:L2",
+          "D2:L3"
+        ],
+        "source_sha256": [
+          "ed8e19923d716d964fcd6163744516a6dfe12b6c5a17a6b38be157a08d9353ed",
+          "889e41368d632c9e7bf77dddfc631973cd104a077d3bbc02de680c25ac3184fd"
+        ],
+        "duration_ms": 20024,
+        "receipt_sha256": "d1a5958d3b2d87dca284c0656fc35be4b0d90bc1c0800c6bbe132109b2f58ce3",
+        "calls": [
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 342,
+            "eval_count": 48,
+            "created_at": "2026-12-16T06:35:57.758592Z"
+          },
+          {
+            "done_reason": "stop",
+            "prompt_eval_count": 486,
+            "eval_count": 18,
+            "created_at": "2026-12-16T06:36:06.467956Z"
+          }
+        ]
+      }
+    ]
+  }
+}

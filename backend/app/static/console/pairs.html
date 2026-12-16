@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验记录 · 闻达</title><link rel="stylesheet" href="/console/assets/pairs.css">
+<script src="/console/assets/pairs.js" defer></script></head>
+<body>
+<header><a class="brand" href="/console"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#116a59"/><path d="m6 11 7 20 7-16 7 16 7-20" fill="none" stroke="white" stroke-width="3.4" stroke-linejoin="round"/></svg>闻达 <small>OS</small></a>
+<span class="crumb">/　实验记录</span><a class="console" href="/console">返回控制台 ↗</a></header>
+<div class="shell"><aside><div class="sideheading">实验记录</div><a class="primary new" href="/console/lab">进入模型实验室 ↗</a><nav id="runs" aria-label="实验历史"></nav></aside>
+<main><div id="error" role="alert" hidden></div><div class="title"><div><div class="sectionlabel">对照实验</div><h1 id="title">实验记录</h1></div><span id="status" class="badge"></span></div>
+<div id="meta"></div><div class="tabs" role="group" aria-label="实验视图">
+<button data-tab="compare" aria-pressed="true">结果对比</button><button data-tab="timeline">执行轨迹</button><button data-tab="reviews">人工复核</button></div>
+<div id="view" aria-live="polite"></div></main></div>
+<dialog id="signoff"><form id="review"><div class="dialoghead"><h2>复核响应 <span id="which"></span></h2><button type="button" class="close" aria-label="关闭">×</button></div>
+<label>原始输出<pre id="original"></pre></label><div class="formrow"><label>审核人<input id="by" maxlength="100" required></label><label>复核决定<select id="decision"><option value="accept">接受</option><option value="correct">纠正</option><option value="reject">拒绝</option><option value="unknown">暂不能判断</option></select></label></div>
+<label id="replacement" hidden>纠正后 JSON<textarea id="correction" rows="5"></textarea></label><label>理由<textarea id="reason" maxlength="1000" required rows="2"></textarea></label><p class="formerror" role="alert"></p>
+<button class="primary" type="submit">签收至本地账本</button></form></dialog>
+</body></html>

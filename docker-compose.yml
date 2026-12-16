@@ -1,0 +1,16 @@
+# Developer API smoke only. Run python3 start.py on the host for local browser workflows.
+name: wenda-os
+services:
+  wenda-os:
+    build: .
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - wenda-container-data:/var/lib/wenda
+volumes:
+  wenda-container-data:

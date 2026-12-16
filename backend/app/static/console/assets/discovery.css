@@ -1,0 +1,89 @@
+/* Two source sheets share the same baseline so small changes stand out. */
+#showcase{margin-bottom:34px}
+#showcase,.paper,.example-bar,.sample-record,.try-it,.sample-sheets,.case-top>div{min-width:0}
+#workspace.discover .heading{margin-bottom:15px}
+.discover #book-section .section-label,.discover #books,.discover #empty{display:none}
+.discover .drop{min-height:0;padding:16px 20px;background:#fff}
+.discover .upload-icon{width:42px;height:42px}
+.discover .upload-icon svg{width:21px;height:21px}
+.example-bar,.scenes,.replay-badge,.case-top,.compare-num,.demo-actions,.example-note,.try-it,.try-it label,.paper-header,.query-row,.lookup-item>div,.check-flow,.recheck-link{
+ display:flex;align-items:center;gap:10px}
+.example-bar,.demo-actions,.case-top{justify-content:space-between}
+.example-bar{margin:0 0 16px;flex-wrap:wrap}
+.scenes{gap:4px;background:#f0f3f5;border-radius:11px;padding:4px}
+.scenes button{background:none;border:0;border-radius:8px;color:#536570;padding:4px 16px;min-height:32px;font-size:14px}
+.scenes button[aria-pressed=true]{background:white;color:#105e52;font-weight:600;box-shadow:0 1px 3px #29384620}
+.replay-badge{color:#536570;font-size:13px;gap:5px}
+.replay-badge svg{width:16px}
+.evidence-desk{background:linear-gradient(117deg,#e5f3ef,#f0f6f4 68%,#e6f1ec);border:1px solid #cddfd9;border-radius:20px;padding:25px 28px 20px;color:#163e38;position:relative;overflow:hidden}
+.evidence-desk:before{position:absolute;content:"";inset:0;pointer-events:none;background-image:radial-gradient(#134e4120 .75px,transparent 1px);background-size:12px 12px;mask-image:linear-gradient(110deg,transparent 55%,#000 100%)}
+.case-top,.sample-sheets,.example-note{position:relative}
+.case-top{margin-bottom:22px;gap:22px}
+.case-top small{color:#477468;letter-spacing:.7px;font-size:12px;font-weight:550}
+.case-top h2{font-size:clamp(18px,2vw,23px);letter-spacing:-.6px;margin-top:5px;line-height:1.5;color:#103c35}
+.compare-num{white-space:nowrap;gap:14px}
+.compare-num span{font:500 39px/1.25 Georgia,serif;color:#0f6454;letter-spacing:-1px}
+.compare-num span:first-child{color:#697d79}
+.compare-num small{font:14px system-ui;letter-spacing:0;margin-left:5px;color:inherit}
+.compare-num svg{width:25px;height:25px;stroke-width:1.4;color:#78918a}
+.sample-sheets,.two-proofs{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.paper{padding:15px 0 14px;background:#fff;border-radius:12px;border:1px solid #19362d12;box-shadow:0 5px 12px #16423707,0 1px 2px #1642370a}
+.paper:only-child{grid-column:1/-1}
+.paper-header{margin:0 18px 12px;padding-bottom:11px;border-bottom:1px solid #e9efed;font-size:14px;color:#30463f}
+.paper-header small{margin-left:auto;color:#42695f;font-size:12px;background:#f0f6f4;border-radius:6px;padding:2px 8px}
+.paper-header svg{color:#327b6e;width:17px}
+.paper-line{display:grid;grid-template-columns:26px 1fr;padding:5px 17px;font-size:14px;color:#60716e;line-height:1.7;overflow-wrap:anywhere}
+.paper-line small{font:11px/24px ui-monospace,monospace;color:#849591}
+.paper-line.cited{background:#eff8f5;color:#1d443b;box-shadow:inset 3px 0 #209079}
+.paper:not(:only-child):first-child .cited{background:#fbf4e9;color:#735739;box-shadow:inset 3px 0 #d3a053}
+.paper-line mark,.lookup-item mark{border-radius:4px;background:#c1edda;color:#07543d;font-weight:650;padding:2px}
+.paper:first-child mark{background:#fce3b8;color:#68411b}
+.example-note{align-items:flex-start;gap:7px;font-size:13px;margin-top:18px;color:#305d53}
+.example-note svg{margin-top:1px}
+.demo-actions{margin:16px 1px 0;flex-wrap:wrap;align-items:flex-start}
+.sample-record{font-size:13px;color:#546670;max-width:100%;padding:9px 0}
+.sample-record summary,.wrong summary{cursor:pointer;font-weight:500}
+.sample-record ol{padding-left:20px}
+.sample-record code{display:block;font-size:11px;overflow-wrap:anywhere;max-width:360px}
+.wrong{margin-top:16px;font-size:14px}
+.wrong p{white-space:pre-wrap;line-height:1.7;margin:8px 0 4px}
+.try-it{gap:16px;flex-wrap:wrap}
+.try-it label{gap:7px;font-size:14px}
+.try-it input#example-days{width:73px;padding:7px 8px;font-variant-numeric:tabular-nums}
+.try-it button{min-height:40px}
+.demo-error{margin-top:10px;color:#984b31;font-size:14px}
+.recheck-link{color:var(--primary);font-size:14px;margin-right:auto;gap:6px;min-height:38px}
+.check-flow{font-size:12px;gap:5px;color:#54736c;margin:18px 0;flex-wrap:wrap}
+.check-flow span+span:before{content:"→";margin-right:5px;color:#8fa8a2}
+.check-flow small{font-size:12px;color:var(--muted);margin-left:6px}
+#result .two-proofs .proof{margin:0;height:100%;align-content:start}
+.two-proofs{margin:9px 0;gap:12px}
+#lookup-form .query-row{padding:6px 7px 6px 18px;border:1px solid #bfd5cf;border-radius:13px}
+#lookup-form .query-row:focus-within{border-color:var(--primary)}
+#lookup-form input{border:0;outline:none;padding-left:0;font-size:16px}
+#lookup-form button{flex:none}
+#lookup-form .filters{display:flex;gap:10px;margin:14px 0 26px}
+#lookup-form select{width:auto;max-width:48%}
+#lookup-status{font-size:14px;color:var(--muted)}
+.lookup-item{display:block;padding:18px 10px;border-bottom:1px solid var(--line)}
+.lookup-item>div{flex-wrap:wrap;color:var(--primary);font-size:14px}
+.lookup-item p{margin-top:8px;white-space:pre-wrap}
+.lookup-item:hover{background:#f5f9f8}
+#original .hit.partial{background:#fffcf3}
+#original .search-fragment{background:#fff2c5}
+#original .search-fragment mark{background:#ffe08b;color:inherit}
+@media(max-width:1100px){
+ .case-top{flex-wrap:wrap;gap:10px}.paper-line{padding-inline:12px;grid-template-columns:22px 1fr}.evidence-desk{padding:20px}
+ .scenes button{padding-inline:10px}
+}
+@media(max-width:720px){
+ .case-top{margin-bottom:14px}.case-top h2{font-size:18px}.compare-num span{font-size:30px}
+ .sample-sheets,.two-proofs{grid-template-columns:minmax(0,1fr);gap:10px}
+ .evidence-desk{padding:16px 12px;border-radius:15px}
+ .paper{padding:11px 0}.paper-header{margin:0 12px 5px;padding-bottom:6px}.paper-line{font-size:13px;padding:3px 12px}
+ .replay-badge{font-size:12px}.example-bar{gap:9px;margin-bottom:8px}.scenes{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:2px}
+ .scenes button{padding:5px 0;font-size:13px}.demo-actions{margin-top:9px;gap:6px}.sample-record{padding:4px 0}
+ .try-it{width:100%;justify-content:space-between;gap:6px}.try-it button.primary{padding-inline:10px;gap:4px}
+ .try-it input#example-days{width:56px}.try-it label{gap:5px;font-size:13px}
+ .discover .drop{padding:15px 12px}.example-note{margin-top:12px}#showcase{margin-bottom:23px}
+}

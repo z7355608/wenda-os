@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>自由对话 · 闻达</title>
+  <link rel="stylesheet" href="/console/assets/knowledge.css">
+  <link rel="stylesheet" href="/console/assets/chat.css">
+  <script defer src="/console/assets/lucide.min.js"></script>
+  <script defer src="/console/assets/chat.js"></script>
+</head>
+<body>
+<aside id="rail" aria-label="主导航">
+  <button id="close-rail" class="icon" aria-label="关闭侧栏"><i data-lucide="x"></i></button>
+  <a class="brand" href="/console/knowledge"><span><i data-lucide="layers-2"></i></span>闻达</a>
+  <nav class="areas">
+    <a href="/console/knowledge"><i data-lucide="book-open"></i>知识工作区</a>
+    <a href="/console/chat" aria-current="page"><i data-lucide="messages-square"></i>自由对话</a>
+    <a href="/console/recheck"><i data-lucide="list-restart"></i>纠错与复验</a>
+    <a href="/console/lab"><i data-lucide="flask-conical"></i>模型实验室</a>
+    <a href="/console/system"><i data-lucide="settings-2"></i>系统管理</a>
+  </nav>
+  <div class="shortcuts">
+    <button id="new" class="primary"><i data-lucide="square-pen"></i>新对话</button>
+    <button id="import"><i data-lucide="file-up"></i>导入旧聊天</button>
+    <input type="file" id="import-file" accept=".json" hidden>
+  </div>
+  <label class="search"><i data-lucide="search"></i><input type="search" maxlength="200" aria-label="搜索对话" id="search" placeholder="搜索对话"></label>
+  <nav id="history" aria-label="对话历史"></nav>
+  <div class="local"><i data-lucide="hard-drive"></i>数据保存在本机</div>
+</aside>
+<div id="shade" hidden></div>
+<div id="desk">
+  <header>
+    <button id="toggle" class="icon" aria-label="显示或隐藏侧栏" aria-controls="rail"><i data-lucide="panel-left"></i></button>
+    <a class="crumb" href="/console/chat">自由对话</a>
+    <label id="models"><i data-lucide="cpu"></i><select id="model" aria-label="本机模型"><option value="">检测模型中…</option></select></label>
+    <button class="icon" id="refresh" title="重新检测模型" aria-label="重新检测模型"><i data-lucide="refresh-cw"></i></button>
+    <a id="export" title="导出聊天 JSON" aria-label="导出聊天 JSON" download hidden><i data-lucide="download"></i></a>
+  </header>
+  <main id="chat" class="idle">
+    <div id="scroll">
+      <section id="welcome">
+        <div class="mark"><i data-lucide="messages-square"></i></div>
+        <h1>今天想聊点什么？</h1>
+        <p>与本机模型自由对话，或选个模板开始创作。</p>
+      </section>
+      <section id="messages" aria-label="对话内容"></section>
+    </div>
+    <div id="dock">
+      <form id="compose">
+        <textarea id="question" maxlength="5000" rows="3" aria-label="消息" placeholder="输入消息，Shift + Enter 换行" required></textarea>
+        <div class="tools">
+          <label class="choice"><i data-lucide="shapes"></i><select id="template" aria-label="对话模板"><option value="">自由对话</option></select></label>
+          <button class="icon" id="manager" type="button" title="管理提示模板" aria-label="管理提示模板"><i data-lucide="sliders-horizontal"></i></button>
+          <button id="settings" type="button" title="设置角色"><i data-lucide="user-round"></i><span>角色</span></button>
+          <button id="send" class="primary" type="submit" aria-label="发送" title="发送" disabled><i data-lucide="arrow-up"></i></button>
+          <button id="stop" class="primary" type="button" aria-label="停止生成" title="停止生成" hidden><i data-lucide="square"></i></button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+      <nav id="starters" aria-label="常用模板">
+        <button data-template="write"><i data-lucide="pen-line"></i>写作</button>
+        <button data-template="summarize"><i data-lucide="list-collapse"></i>总结</button>
+        <button data-template="rewrite"><i data-lucide="refresh-ccw"></i>改写</button>
+      </nav>
+    </div>
+  </main>
+</div>
+<dialog id="role-dialog" aria-labelledby="role-heading">
+  <form id="role-form">
+    <h2 id="role-heading">对话角色</h2>
+    <label>只影响本次对话之后的回答
+      <textarea id="role" rows="5" maxlength="600" placeholder="例如，你是一位中文编辑。先指出最影响理解的一处，再给出修改建议。"></textarea>
+    </label>
+    <footer><button type="button" data-close>取消</button><button id="apply" class="primary">应用</button></footer>
+  </form>
+</dialog>
+<dialog id="template-dialog" aria-labelledby="template-heading">
+  <form id="template-form">
+    <h2 id="template-heading">提示模板</h2>
+    <label>从已有模板开始<select id="source-template"></select></label>
+    <label>名称<input id="template-name" maxlength="32" required placeholder="例如，会议纪要"></label>
+    <label>提示词<textarea id="prompt" maxlength="1200" rows="5" required placeholder="例如，提取讨论结论、待办、责任人和截止时间。"></textarea></label>
+    <div class="files">
+      <input type="file" id="template-file" accept=".json" hidden>
+      <button type="button" id="import-template"><i data-lucide="file-up"></i>导入模板</button>
+      <button type="button" id="export-template"><i data-lucide="download"></i>导出模板</button>
+    </div>
+    <p id="template-error" role="alert"></p>
+    <footer><button type="button" data-close>取消</button><button class="primary" id="save-template">保存并使用</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

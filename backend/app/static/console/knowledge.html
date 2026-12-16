@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地知识工作区 · 闻达</title><link rel="stylesheet" href="/console/assets/knowledge.css">
+<link rel="stylesheet" href="/console/assets/discovery.css">
+<script defer src="/console/assets/lucide.min.js"></script>
+<script defer src="/console/assets/discovery.js"></script>
+<script defer src="/console/assets/knowledge.js"></script></head>
+<body>
+<aside id="rail" aria-label="主导航">
+  <button id="close-rail" class="icon" aria-label="关闭侧栏"><i data-lucide="x"></i></button><a class="brand" href="/console/knowledge"><span><i data-lucide="layers-2"></i></span>闻达</a>
+  <nav class="areas">
+    <a href="/console/knowledge" aria-current="page"><i data-lucide="book-open"></i>知识工作区</a>
+    <a href="/console/chat"><i data-lucide="messages-square"></i>自由对话</a>
+      <a href="/console/recheck"><i data-lucide="list-restart"></i>纠错与复验</a>
+      <a href="/console/lab"><i data-lucide="flask-conical"></i>模型实验室</a>
+    <a href="/console/system"><i data-lucide="settings-2"></i>系统管理</a>
+  </nav>
+  <nav class="shortcuts">
+    <a id="open-showcase" href="/console/knowledge?demo=1"><i data-lucide="book-open-check"></i>体验核验</a>
+    <a id="lookup" href="/console/knowledge?search=1"><i data-lucide="search"></i>检索原文</a>
+    <a id="all-docs" href="/console/knowledge"><i data-lucide="panels-top-left"></i>工作台</a>
+    <a id="library-link" href="?library=1"><i data-lucide="folder"></i>我的资料</a>
+    <a id="all-runs" href="?history=1"><i data-lucide="list-checks"></i>核验记录</a>
+  </nav>
+  <div id="recent-block" hidden><h2>最近打开</h2><nav id="recent"></nav></div>
+  <div class="local"><i data-lucide="hard-drive"></i>数据保存在本机</div>
+</aside>
+<div id="shade" hidden></div>
+<div id="desk">
+<header><button id="toggle" class="icon" aria-controls="rail" aria-expanded="true" aria-label="显示或隐藏侧栏"><i data-lucide="panel-left"></i></button>
+<a class="crumb" href="/console/knowledge">知识工作区</a><a id="crumb-title" href="/console/knowledge" hidden></a>
+<button id="health" hidden title="重新检测核验模型"><i data-lucide="cpu"></i><span></span></button>
+<button id="configure" hidden><i data-lucide="sliders-horizontal"></i>我的助手</button>
+</header>
+<main><section id="workspace">
+<section id="home">
+  <div class="row heading"><h1 id="home-title">我的资料</h1><button id="start-check" class="primary"><i data-lucide="list-checks"></i>新建核验</button></div>
+  <section id="showcase" hidden aria-label="核验示例"></section>
+  <form id="lookup-form" hidden>
+    <div class="query-row"><i data-lucide="search"></i><input type="search" id="lookup-input" required maxlength="300" aria-label="搜索原文" placeholder="搜索资料正文、条款或数字"><button class="primary" id="lookup-run">检索</button></div>
+    <div class="filters"><select id="lookup-scope" aria-label="资料范围"></select>
+    <select id="lookup-mode" aria-label="检索方式"><option value="">全文搜索</option></select></div>
+    <p id="lookup-status" role="status"></p><div id="lookup-list"></div>
+  </form>
+  <div id="resume" hidden></div>
+  <div id="book-section">
+  <div id="drop-home" class="drop">
+    <span class="upload-icon"><i data-lucide="files"></i></span>
+    <div><strong>拖放文件到这里</strong><small>TXT、Markdown、PDF、DOCX 或 HTML，可同时放入两份</small></div>
+    <button id="new"><i data-lucide="plus"></i>添加文件</button>
+  </div>
+  <div class="row section-label"><h2 id="books-title">继续阅读</h2><label class="search"><i data-lucide="search"></i><input id="find-books" type="search" aria-label="搜索资料" placeholder="搜索资料"></label></div>
+  <nav id="books"></nav><p id="empty" class="muted" hidden>还没有读过的资料</p>
+  </div>
+</section>
+<section id="history-view" hidden>
+  <div class="row heading"><h1>核验记录</h1><label class="search"><i data-lucide="search"></i><input id="find-runs" maxlength="2000" type="search" aria-label="搜索核验记录" placeholder="搜索问题、结论或文件"></label></div>
+  <div class="row filters">
+    <label>范围<select id="filter-status" aria-label="核验状态">
+      <option value="all">全部状态</option><option value="unresolved">需关注</option>
+      <option value="active">进行中</option><option value="completed">有原文支持</option>
+      <option value="conflict">资料冲突</option><option value="insufficient">证据不足或冲突</option>
+      <option value="failed">核验失败</option><option value="interrupted">已中断</option><option value="cancelled">已停止</option>
+    </select></label>
+    <small id="found" role="status"></small>
+  </div>
+</section>
+<div id="active" hidden>
+  <div class="project-heading row"><h1 id="title"></h1><button id="upload"><i data-lucide="plus"></i>添加文件</button></div>
+  <section id="drop-active" class="materials" aria-label="这次阅读的文件">
+    <div class="picks"><label>核验或阅读的文件<select id="left"></select></label><button id="swap" class="icon" title="交换比较顺序" aria-label="交换比较顺序"><i data-lucide="arrow-left-right"></i></button><label>对照文件（可选）<select id="right"></select></label></div>
+    <button id="compare" class="accent" hidden><i data-lucide="columns-2"></i>比较这两份</button>
+  </section>
+  <div class="row tabs">
+    <button id="conversation" aria-pressed="true">问答</button>
+    <button id="verify" aria-pressed="false">目标核验</button>
+    <button id="notes" aria-pressed="false">我的笔记</button>
+    <button id="import" class="icon" title="导入旧聊天" aria-label="导入旧聊天"><i data-lucide="history"></i></button>
+  </div>
+  <section id="feed"></section>
+  <section id="verification" hidden>
+    <form id="check-form" class="composer">
+      <label for="check-question" class="sr">核验目标</label>
+      <textarea id="check-question" maxlength="2000" required placeholder="你想根据所选资料核实什么？"></textarea>
+      <div class="row"><button id="model-check" type="button" title="重新检测核验模型"><i data-lucide="cpu"></i><span>本机核验模型</span></button>
+        <button type="submit" id="check-submit" class="primary"><i data-lucide="scan-line"></i>开始核验</button>
+      </div>
+    </form>
+    <section id="result" aria-live="polite" tabindex="-1" hidden></section>
+  </section>
+  <form id="ask" class="composer"><label class="sr" for="question">问题或追问</label><textarea id="question" maxlength="2000" required placeholder="两版文档有什么变化？"></textarea>
+<div class="row"><details id="settings"><summary>回答设置</summary><div><strong id="assistant-name"></strong><small id="assistant-meta"></small>
+<label id="skill-field" hidden>本轮技能<select id="skill"></select></label><label for="model">本地模型<select id="model"></select></label><button type="button" id="models">重新检测模型</button></div></details>
+<button type="submit" id="send" class="primary"><i data-lucide="arrow-up"></i>提问</button><button type="button" id="stop" hidden>停止生成</button></div></form></div>
+
+  <p id="status" role="status"></p>
+  <section id="run-block" hidden>
+    <div class="row section-label" id="recent-heading"><h2>最近核验</h2><a id="attention" hidden href="?history=1&amp;status=unresolved"></a><a href="?history=1">查看全部<i data-lucide="chevron-right"></i></a></div>
+    <nav id="runs" aria-label="核验记录"></nav>
+    <div id="paging" hidden><button id="prev-page">上一页</button><small id="page-number"></small><button id="next-page">下一页</button></div>
+  </section>
+</section>
+<section id="source" aria-label="引用原文" hidden><div class="row"><small>引用原文</small><button data-close title="返回回答" aria-label="返回回答"><i data-lucide="x"></i></button></div>
+<h2 id="srctitle"></h2><small id="line-info"></small><article id="original"></article><details><summary>文件信息</summary><small id="hash"></small></details></section></main></div>
+<input type="file" id="uploads" accept=".txt,.md,.pdf,.html,.docx" multiple hidden>
+<dialog id="assistant-dialog" aria-labelledby="assistant-heading"><form id="assistant-form">
+<h2 id="assistant-heading">我的助手</h2><label>助手名称<input id="aname" required maxlength="60"></label>
+<label>本地模型<select id="amodel" required></select></label>
+<label>角色与审阅要求<textarea id="arole" required maxlength="1200"></textarea></label>
+<fieldset><legend>启用技能</legend><div id="askills"></div></fieldset>
+<fieldset><legend>允许的工具</legend><div id="atools"></div></fieldset>
+<p id="assistant-error" role="alert"></p><footer><button type="button" data-close>取消</button><button id="save-assistant" class="primary">保存助手</button></footer>
+</form></dialog>
+<dialog id="editor"><form id="edit"><h2 id="edtitle"></h2><label id="field">项目名称<input id="value" maxlength="120"></label>
+<label id="filefield">文件<input type="file" id="file"></label><footer><button type="button" data-close>取消</button><button class="primary">保存</button></footer></form></dialog>
+</body></html>

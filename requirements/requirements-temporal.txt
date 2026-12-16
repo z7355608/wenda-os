@@ -1,0 +1,3 @@
+# Optional worker, separate from the default offline backend dependencies.
+-r requirements-next.txt
+temporalio>=1.10,<2

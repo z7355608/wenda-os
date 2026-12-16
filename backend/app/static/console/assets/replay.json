@@ -1,0 +1,339 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "cases": [
+    {
+      "id": "change",
+      "question": "对比两版，青禾项目的验收反馈期限分别是几天？",
+      "documents": [
+        {
+          "name": "交付约定.txt",
+          "version": "初稿",
+          "lines": [
+            "青禾项目交付约定",
+            "项目负责人统一收集书面验收意见。",
+            "青禾项目的验收反馈期限为 37 天，自交付次日起计算。",
+            "验收结论由双方书面确认。"
+          ]
+        },
+        {
+          "name": "交付约定.txt",
+          "version": "修订稿",
+          "lines": [
+            "青禾项目交付约定",
+            "项目负责人统一收集书面验收意见。",
+            "青禾项目的验收反馈期限为 58 天，自交付次日起计算。",
+            "验收结论由双方书面确认。"
+          ]
+        }
+      ],
+      "reason": "supported",
+      "refs": [
+        "D1:L3",
+        "D2:L3"
+      ],
+      "answer": "青禾项目的验收反馈期限为 37 天，自交付次日起计算。\n青禾项目的验收反馈期限为 58 天，自交付次日起计算。",
+      "calls": [
+        {
+          "created_at": "2026-12-16T06:00:14.756195Z",
+          "prompt_eval_count": 223,
+          "eval_count": 50,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:18.574364Z",
+          "prompt_eval_count": 435,
+          "eval_count": 18,
+          "done_reason": "stop"
+        }
+      ],
+      "duration_ms": 14363,
+      "events": [
+        {
+          "phase": "queued",
+          "label": "等待核验"
+        },
+        {
+          "phase": "running",
+          "label": "正在准备资料"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 2 个片段，选用 2 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在提取原文"
+        },
+        {
+          "phase": "review",
+          "label": "正在复核摘录"
+        },
+        {
+          "phase": "completed",
+          "label": "核验通过"
+        }
+      ],
+      "run_id": "run_v3d7de96c67e385772a01bf9495dc378c",
+      "hashes": [
+        "8bf9a32586dc23d9da2f2853684b4c697ec426da51009f64480a9857e6052c87",
+        "179b2396afda90c77eb4e8756874a9156b7b26b1d44290eb1b31fdd9164ccfe2"
+      ]
+    },
+    {
+      "id": "missing",
+      "question": "青禾项目逾期一天要扣多少钱？",
+      "documents": [
+        {
+          "name": "交付约定.txt",
+          "version": "修订稿",
+          "lines": [
+            "青禾项目交付约定",
+            "项目负责人统一收集书面验收意见。",
+            "青禾项目的验收反馈期限为 58 天，自交付次日起计算。",
+            "验收结论由双方书面确认。"
+          ]
+        }
+      ],
+      "reason": "insufficient_evidence",
+      "refs": [],
+      "answer": "",
+      "calls": [
+        {
+          "created_at": "2026-12-16T06:00:20.837386Z",
+          "prompt_eval_count": 161,
+          "eval_count": 4,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:23.407323Z",
+          "prompt_eval_count": 248,
+          "eval_count": 2,
+          "done_reason": "stop"
+        }
+      ],
+      "duration_ms": 4831,
+      "events": [
+        {
+          "phase": "queued",
+          "label": "等待核验"
+        },
+        {
+          "phase": "running",
+          "label": "正在准备资料"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 1 个片段，选用 1 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在提取原文"
+        },
+        {
+          "phase": "retry",
+          "label": "本轮未通过，准备再次检索"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 1 个片段，选用 1 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在重新选择原文行"
+        },
+        {
+          "phase": "insufficient",
+          "label": "证据不足"
+        }
+      ],
+      "run_id": "run_ve4c9c9499f1431233ed0b4ae6a1b5ecf",
+      "hashes": [
+        "179b2396afda90c77eb4e8756874a9156b7b26b1d44290eb1b31fdd9164ccfe2"
+      ]
+    },
+    {
+      "id": "conflict",
+      "question": "请核对墨线工坊的阅览规则，驻场画师能把样册带出阅览室吗？",
+      "documents": [
+        {
+          "name": "阅览规则会签稿.txt",
+          "version": "本期会签",
+          "lines": [
+            "墨线工坊允许驻场画师将样册带出阅览室。",
+            "墨线工坊允许驻场画师在阅览室内拍照。",
+            "墨线工坊禁止驻场画师将样册带出阅览室。"
+          ]
+        }
+      ],
+      "reason": "conflict",
+      "refs": [
+        "D1:L1",
+        "D1:L3"
+      ],
+      "answer": "",
+      "calls": [
+        {
+          "created_at": "2026-12-16T06:00:25.675246Z",
+          "prompt_eval_count": 258,
+          "eval_count": 3,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:28.048734Z",
+          "prompt_eval_count": 262,
+          "eval_count": 6,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:32.223699Z",
+          "prompt_eval_count": 377,
+          "eval_count": 19,
+          "done_reason": "stop"
+        }
+      ],
+      "duration_ms": 8676,
+      "events": [
+        {
+          "phase": "queued",
+          "label": "等待核验"
+        },
+        {
+          "phase": "running",
+          "label": "正在准备资料"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 1 个片段，选用 1 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在提取原文"
+        },
+        {
+          "phase": "retry",
+          "label": "本轮未通过，准备再次检索"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 1 个片段，选用 1 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在重新选择原文行"
+        },
+        {
+          "phase": "review",
+          "label": "正在复核摘录"
+        },
+        {
+          "phase": "insufficient",
+          "label": "资料存在冲突"
+        }
+      ],
+      "run_id": "run_v291fb54be37ca1f7c7cb04361c858e38",
+      "hashes": [
+        "4365935d1139dc7e9d3f00522f507b4594a42c529bdcba7c4c5b28b05ae00747"
+      ]
+    },
+    {
+      "id": "correction",
+      "question": "白鹭讲堂因主讲人请假取消课程时，学员可以保留名额吗，交通补助按什么标准发放？",
+      "documents": [
+        {
+          "name": "课程调整细则.txt",
+          "version": "学员版",
+          "lines": [
+            "白鹭讲堂因主讲人请假取消课程时，学员可以保留名额至下一期。",
+            "白鹭讲堂因学员个人请假缺席课程时，不保留名额。"
+          ]
+        },
+        {
+          "name": "活动补助办法.txt",
+          "version": "学员版",
+          "lines": [
+            "白鹭讲堂因主讲人请假取消课程时，学员餐费补助按每人 25 元发放。",
+            "白鹭讲堂因场地维修取消课程时，学员交通补助按每人 40 元发放。"
+          ]
+        }
+      ],
+      "reason": "insufficient_evidence",
+      "refs": [],
+      "answer": "",
+      "calls": [
+        {
+          "created_at": "2026-12-16T06:00:38.589316Z",
+          "prompt_eval_count": 299,
+          "eval_count": 56,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:43.138243Z",
+          "prompt_eval_count": 430,
+          "eval_count": 18,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:45.78642Z",
+          "prompt_eval_count": 307,
+          "eval_count": 6,
+          "done_reason": "stop"
+        },
+        {
+          "created_at": "2026-12-16T06:00:50.013249Z",
+          "prompt_eval_count": 430,
+          "eval_count": 18,
+          "done_reason": "stop"
+        }
+      ],
+      "duration_ms": 17815,
+      "events": [
+        {
+          "phase": "queued",
+          "label": "等待核验"
+        },
+        {
+          "phase": "running",
+          "label": "正在准备资料"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 2 个片段，选用 2 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在提取原文"
+        },
+        {
+          "phase": "review",
+          "label": "正在复核摘录"
+        },
+        {
+          "phase": "retry",
+          "label": "本轮未通过，准备再次检索"
+        },
+        {
+          "phase": "retrieval",
+          "label": "检索到 2 个片段，选用 2 个"
+        },
+        {
+          "phase": "inference",
+          "label": "模型正在重新选择原文行"
+        },
+        {
+          "phase": "review",
+          "label": "正在复核摘录"
+        },
+        {
+          "phase": "insufficient",
+          "label": "证据不足"
+        }
+      ],
+      "run_id": "run_v71b6b09824f031f08b1881eb5abe642d",
+      "hashes": [
+        "d6804abe7702401bf17ffe294f6c776cbed70305d0df38bbc6c2644472b9ba54",
+        "5538551fdbec19c291dc9c4cf5f8aa1af3e726a018de44102cc5318ed1e8c1b0"
+      ]
+    }
+  ]
+}

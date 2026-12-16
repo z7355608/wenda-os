@@ -1,0 +1,7 @@
+{
+  "goal": "请根据已上传项目文档，分析这个项目的核心能力、过时原因和 Wenda OS 改造方向。",
+  "knowledge_base_ids": [
+    "kb_default"
+  ],
+  "max_iterations": 3
+}
