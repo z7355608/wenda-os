@@ -53,7 +53,9 @@ def bootstrap(no_install):
         print("正在创建闻达专用 Python 环境…", flush=True)
         env.mkdir(mode=0o700, exist_ok=True)
         marker.write_text(MARKER)
-        venv.create(env, with_pip=True)
+        # A relocated standalone Python executable can lose its relative libpython path.
+        # Match "python -m venv" on POSIX and use standard redirectors on Windows.
+        venv.create(env, with_pip=True, symlinks=os.name != "nt")
     if not python.is_file():
         raise ValueError("未找到完整依赖。允许首次安装时，请去掉 --no-install。")
     if not no_install:

@@ -181,8 +181,9 @@ def test_first_start_bootstraps_only_inside_owned_virtualenv(monkeypatch, tmp_pa
     commands = []
     restarts = []
 
-    def create(path, with_pip):
+    def create(path, with_pip, symlinks):
         assert path == env and with_pip
+        assert symlinks == (os.name != "nt")
         exe.parent.mkdir()
         exe.touch()
 
